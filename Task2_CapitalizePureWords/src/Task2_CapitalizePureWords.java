@@ -1,6 +1,8 @@
 public class Task2_CapitalizePureWords {
-    public static void main(String[] args) {
-        String text = "привет! hello123 мир 2024 года, котик... супер!";
+    public static String capitalizePureWords(String text) {
+        if (text == null || text.isEmpty()) {
+            return "";
+        }
 
         String[] words = text.split("\\s+");
         StringBuilder result = new StringBuilder();
@@ -27,9 +29,18 @@ public class Task2_CapitalizePureWords {
             }
         }
 
+        return result.toString().trim();
+    }
+
+    // main можно оставить для ручной проверки
+    public static void main(String[] args) {
+        String text = "привет! hello123 мир 2024 года, котик... супер!";
+
+        String result = capitalizePureWords(text);
+
         System.out.println("Исходный текст:");
         System.out.println(text);
         System.out.println("\nРезультат:");
-        System.out.println(result.toString().trim());
+        System.out.println(result);
     }
 }
